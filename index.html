@@ -183,7 +183,7 @@ const LANDS = [
 ];
 const Q = [
 /* ================= UNIT 1 — MY NEW SCHOOL (20) ================= */
-{u:1,t:"listen",say:"My new school is big and beautiful. I study English, maths, history and art. My favourite subject is English because my teacher is very friendly.",q:"What is the speaker's favourite subject?",o:["Maths","Art","History","English"],a:3,ex:"Bài nghe nói: 'My favourite subject is English' — môn yêu thích là tiếng Anh."},
+{u:1,t:"listen",sp:"F",dlg:["Hi! Are you new here? Is this your first day at this school?","Yes, I am. The school is big and beautiful. I study English, maths, history and art here.","What is your favourite subject?","My favourite subject is English because my teacher is very friendly."],say:"Hi! Are you new here? Is this your first day at this school? Yes, I am. The school is big and beautiful. I study English, maths, history and art here. What is your favourite subject? My favourite subject is English because my teacher is very friendly.",q:"What is the speaker's favourite subject?",o:["Maths","Art","History","English"],a:3,ex:"Bạn nam trong đoạn hội thoại nói: 'My favourite subject is English' — môn yêu thích là tiếng Anh."},
 {u:1,t:"listen",say:"Lan usually gets up at six o'clock. She has breakfast with her family and rides her bike to school at six forty-five.",q:"What time does Lan ride her bike to school?",o:["At 6:00","At 6:15","At 6:45","At 6:30"],a:2,ex:"Bài nghe nói: 'rides her bike to school at six forty-five' — 6:45."},
 {u:1,t:"listen",say:"There is a library behind the school hall, and the computer room is between the library and the science lab.",q:"Where is the computer room?",o:["Behind the school hall","Between the library and the science lab","In front of the library","Next to the gate"],a:1,ex:"Bài nghe nói phòng máy tính nằm 'between the library and the science lab' — giữa thư viện và phòng thí nghiệm."},
 {u:1,t:"mcq",skill:"Vocabulary & Grammar",q:"My brother _______ football with his friends every afternoon.",o:["plays","play","playing","is play"],a:0,ex:"Chủ ngữ số ít 'My brother' + hiện tại đơn → động từ thêm -s: plays. 'Every afternoon' là dấu hiệu hiện tại đơn."},
@@ -204,7 +204,7 @@ const Q = [
 {u:1,t:"speak",say:"My favourite subject is English because it is interesting.",q:"Đọc to câu này nhé:",ex:"Câu mẫu: 'My favourite subject is English because it is interesting.'"},
 {u:1,t:"speak",say:"We always do our homework before dinner.",q:"Đọc to câu này nhé:",ex:"Câu mẫu: 'We always do our homework before dinner.'"},
 /* ================= UNIT 2 — MY HOUSE (20) ================= */
-{u:2,t:"listen",say:"My house has five rooms: a living room, a kitchen, two bedrooms and a bathroom. My favourite room is the living room because we watch TV together there.",q:"How many rooms are there in the house?",o:["Five","Four","Three","Six"],a:0,ex:"Đếm trong bài nghe: living room + kitchen + 2 bedrooms + bathroom = 5 phòng."},
+{u:2,t:"listen",sp:"F",dlg:["Your house is lovely! How many rooms are there?","There are five rooms: a living room, a kitchen, two bedrooms and a bathroom.","Which room do you like best?","My favourite room is the living room because we watch TV together there."],say:"Your house is lovely! How many rooms are there? There are five rooms: a living room, a kitchen, two bedrooms and a bathroom. Which room do you like best? My favourite room is the living room because we watch TV together there.",q:"How many rooms are there in the house?",o:["Five","Four","Three","Six"],a:0,ex:"Đếm trong bài nghe: living room + kitchen + 2 bedrooms + bathroom = 5 phòng."},
 {u:2,t:"listen",say:"The cat is sleeping under the table in the kitchen. The dog is playing with a ball behind the sofa in the living room.",q:"Where is the cat sleeping?",o:["On the sofa","Behind the sofa","In the bedroom","Under the table"],a:3,ex:"Bài nghe nói: 'The cat is sleeping under the table' — con mèo ngủ dưới bàn."},
 {u:2,t:"listen",say:"In my bedroom, there is a bed next to the window. There are two pictures above my desk, and there is a small lamp on the desk.",q:"What is on the desk?",o:["A small lamp","Two pictures","Some books","A computer"],a:0,ex:"Bài nghe nói: 'there is a small lamp on the desk' — trên bàn có một chiếc đèn nhỏ. (Hai bức tranh ở phía trên bàn — above, không phải on.)"},
 {u:2,t:"mcq",skill:"Vocabulary & Grammar",q:"There _______ a big garden behind my house.",o:["are","is","be","am"],a:1,ex:"'A big garden' là số ít → There is."},
@@ -226,7 +226,7 @@ const Q = [
 {u:2,t:"speak",say:"My favourite room is my bedroom because it is quiet.",q:"Đọc to câu này nhé:",ex:"Câu mẫu: 'My favourite room is my bedroom because it is quiet.'"},
 /* ================= UNIT 3 — MY FRIENDS (20) ================= */
 {u:3,t:"listen",say:"My best friend is Mai. She is tall and slim. She has long black hair and a round face. She is very kind and funny. She always helps me with my homework.",q:"What does Mai look like?",o:["Short and slim with short hair","Short with a round face","Tall with curly brown hair","Tall and slim with long black hair"],a:3,ex:"Bài nghe nói Mai 'tall and slim' và có 'long black hair' — cao, mảnh và tóc đen dài."},
-{u:3,t:"listen",say:"Look! Tom is playing football in the park now. His sister is reading a book under the tree, and their dog is running after a ball.",q:"What is Tom's sister doing?",o:["Playing football","Reading a book under the tree","Running after a ball","Riding a bike"],a:1,ex:"Bài nghe nói: 'His sister is reading a book under the tree' — chị/em gái Tom đang đọc sách dưới gốc cây."},
+{u:3,t:"listen",sp:"F",dlg:["Look! Tom is playing football in the park now.","And where is his sister?","She is reading a book under the tree, and their dog is running after a ball."],say:"Look! Tom is playing football in the park now. And where is his sister? She is reading a book under the tree, and their dog is running after a ball.",q:"What is Tom's sister doing?",o:["Playing football","Reading a book under the tree","Running after a ball","Riding a bike"],a:1,ex:"Trong đoạn hội thoại: 'She is reading a book under the tree' — chị/em gái Tom đang đọc sách dưới gốc cây."},
 {u:3,t:"listen",say:"Phong is a good friend. He is hard-working and clever. He is never late for school, and he always shares his lunch with me.",q:"Which sentence is TRUE about Phong?",o:["He is sometimes late for school.","He never shares his lunch.","He is hard-working and clever.","He is lazy but funny."],a:2,ex:"Bài nghe nói Phong 'hard-working and clever' — chăm chỉ và thông minh; lại còn 'never late' và 'always shares' nên các câu kia sai."},
 {u:3,t:"mcq",skill:"Vocabulary & Grammar",q:"Look! The children _______ in the schoolyard now.",o:["are playing","plays","play","played yesterday"],a:0,ex:"'Look!' + 'now' là dấu hiệu hiện tại tiếp diễn → are playing."},
 {u:3,t:"mcq",skill:"Vocabulary & Grammar",q:"My friend Anna has _______ hair and blue eyes.",o:["long curly","long curls","curls long","a long curly"],a:0,ex:"Trật tự tính từ: long curly hair (dài, xoăn)."},
@@ -246,7 +246,7 @@ const Q = [
 {u:3,t:"speak",say:"Look! The children are playing in the garden.",q:"Đọc to câu này nhé:",ex:"Câu mẫu: 'Look! The children are playing in the garden.'"},
 {u:3,t:"speak",say:"She has long black hair and a friendly smile.",q:"Đọc to câu này nhé:",ex:"Câu mẫu: 'She has long black hair and a friendly smile.'"},
 /* ================= UNIT 4 — MY NEIGHBOURHOOD (20) ================= */
-{u:4,t:"listen",say:"Excuse me. The post office is on Le Loi Street. Go straight ahead, then turn left at the bakery. The post office is next to the bank, opposite the bookshop.",q:"Where is the post office?",o:["Behind the bakery","Between the bank and the bakery","In front of the school","Next to the bank, opposite the bookshop"],a:3,ex:"Bài nghe nói bưu điện 'next to the bank, opposite the bookshop' — cạnh ngân hàng, đối diện hiệu sách."},
+{u:4,t:"listen",sp:"M",dlg:["Excuse me, can you tell me the way to the post office?","Sure. The post office is on Le Loi Street. Go straight ahead, then turn left at the bakery.","Is it far from here?","No, it isn't. The post office is next to the bank, opposite the bookshop."],say:"Excuse me, can you tell me the way to the post office? Sure. The post office is on Le Loi Street. Go straight ahead, then turn left at the bakery. Is it far from here? No, it isn't. The post office is next to the bank, opposite the bookshop.",q:"Where is the post office?",o:["Behind the bakery","Between the bank and the bakery","In front of the school","Next to the bank, opposite the bookshop"],a:3,ex:"Bài nghe nói bưu điện 'next to the bank, opposite the bookshop' — cạnh ngân hàng, đối diện hiệu sách."},
 {u:4,t:"listen",say:"My neighbourhood is quieter than the city centre, but the city centre is more exciting. There are more shops and cinemas there.",q:"Which place is more exciting?",o:["The speaker's neighbourhood","The city centre","Both places are the same","The countryside"],a:1,ex:"Bài nghe nói: 'the city centre is more exciting' — trung tâm thành phố náo nhiệt hơn."},
 {u:4,t:"listen",say:"To get to the museum, take the second turning on the right. The museum is at the end of the street, on your left.",q:"How do you get to the museum?",o:["Take the first turning on the left","Go straight to the end of the street","Take the second turning on the right","Turn left at the bakery"],a:2,ex:"Bài nghe hướng dẫn: 'take the second turning on the right' — rẽ phải ở ngã rẽ thứ hai."},
 {u:4,t:"mcq",skill:"Vocabulary & Grammar",q:"The market is _______ than the supermarket. Things there cost less money.",o:["cheaper","more cheap","cheap","most cheap"],a:0,ex:"So sánh hơn của tính từ ngắn 'cheap' → cheaper. ('Cost less money' = rẻ hơn.)"},
@@ -267,7 +267,7 @@ const Q = [
 {u:4,t:"speak",say:"Go straight ahead and turn left at the bakery.",q:"Đọc to câu này nhé:",ex:"Câu mẫu: 'Go straight ahead and turn left at the bakery.'"},
 {u:4,t:"speak",say:"My neighbourhood is quieter than the city centre.",q:"Đọc to câu này nhé:",ex:"Câu mẫu: 'My neighbourhood is quieter than the city centre.'"},
 /* ================= UNIT 5 — NATURAL WONDERS OF VIET NAM (20) ================= */
-{u:5,t:"listen",say:"Ha Long Bay is one of the most beautiful places in Viet Nam. It has thousands of islands and caves. Tourists can take a boat trip and visit the famous Sung Sot Cave.",q:"What can tourists do in Ha Long Bay?",o:["Climb the highest mountain","Swim in a waterfall","Take a boat trip and visit Sung Sot Cave","Visit an ancient town"],a:2,ex:"Bài nghe nói du khách có thể 'take a boat trip and visit the famous Sung Sot Cave' — đi thuyền và thăm hang Sửng Sốt."},
+{u:5,t:"listen",sp:"F",dlg:["Where are you going this summer?","I'm going to Ha Long Bay. It's one of the most beautiful places in Viet Nam, with thousands of islands and caves.","What can tourists do there?","They can take a boat trip and visit the famous Sung Sot Cave."],say:"Where are you going this summer? I'm going to Ha Long Bay. It's one of the most beautiful places in Viet Nam, with thousands of islands and caves. What can tourists do there? They can take a boat trip and visit the famous Sung Sot Cave.",q:"What can tourists do in Ha Long Bay?",o:["Climb the highest mountain","Swim in a waterfall","Take a boat trip and visit Sung Sot Cave","Visit an ancient town"],a:2,ex:"Bài nghe nói du khách có thể 'take a boat trip and visit the famous Sung Sot Cave' — đi thuyền và thăm hang Sửng Sốt."},
 {u:5,t:"listen",say:"When you visit a national park, you must stay on the path. You mustn't pick flowers or feed the wild animals. Please take your rubbish home with you.",q:"What must visitors do in a national park?",o:["Feed the wild animals","Pick beautiful flowers","Leave rubbish on the ground","Stay on the path"],a:3,ex:"Bài nghe nói: 'you must stay on the path' — phải đi trên đường mòn."},
 {u:5,t:"listen",say:"Fansipan is the highest mountain in Viet Nam. It is three thousand one hundred and forty-three metres high. Many people call it the Roof of Indochina.",q:"How high is Fansipan?",o:["1,343 metres","2,143 metres","3,413 metres","3,143 metres"],a:3,ex:"Bài nghe nói Fansipan cao 'three thousand one hundred and forty-three metres' — 3.143 m."},
 {u:5,t:"mcq",skill:"Vocabulary & Grammar",q:"Mount Everest is the _______ mountain in the world.",o:["higher","highest","more high","most high"],a:1,ex:"So sánh nhất tính từ ngắn: the highest."},
@@ -368,23 +368,47 @@ function openQuestion(i){
   hud(); show("scrQ");
   if(q.t==="listen") setTimeout(()=>playListening(), 350);
 }
-function pickVoice(){
-  const vs = speechSynthesis.getVoices();
-  return vs.find(v=>/en[-_]GB/i.test(v.lang) && /female|zira|sonia|libby/i.test(v.name)) ||
-         vs.find(v=>/en[-_]GB/i.test(v.lang)) ||
-         vs.find(v=>/^en/i.test(v.lang)) || null;
+const FEMALE_HINT = /female|sonia|libby|zira|susan|hazel|kate|serena/i;
+const MALE_HINT = /male|ryan|george|daniel|arthur|brian|guy/i;
+function pickVoice(gender){
+  const vs = speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+  const gb = vs.filter(v=>/en[-_]GB/i.test(v.lang));
+  const pool = gb.length ? gb : vs;
+  if(gender==="M") return pool.find(v=>MALE_HINT.test(v.name)) || pool[1] || pool[0] || null;
+  return pool.find(v=>FEMALE_HINT.test(v.name)) || pool[0] || null;
 }
-function speak(text, rate){
+function speak(text, rate, gender){
   try{
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = "en-GB"; u.rate = rate || 0.95;
-    const v = pickVoice(); if(v) u.voice = v;
+    const v = pickVoice(gender || "F"); if(v) u.voice = v;
+    if(gender==="M" && v && !MALE_HINT.test(v.name)) u.pitch = 0.75;
     speechSynthesis.speak(u);
   }catch(e){}
 }
-function playListening(){ const q = Q[S.cur]; if(q && q.say) speak(q.say, 0.95); }
-function playListeningSlow(){ const q = Q[S.cur]; if(q && q.say) speak(q.say, 0.72); }
+/* Hội thoại: đọc lần lượt từng câu, luân phiên giọng nữ / giọng nam, KHÔNG đọc tên nhân vật */
+function speakDlg(q, rate){
+  try{
+    speechSynthesis.cancel();
+    const startF = (q.sp || "F") === "F";
+    let i = 0;
+    const next = ()=>{
+      if(i >= q.dlg.length) return;
+      const female = (i % 2 === 0) ? startF : !startF;
+      const u = new SpeechSynthesisUtterance(q.dlg[i]);
+      u.lang = "en-GB"; u.rate = rate || 0.95;
+      const v = pickVoice(female ? "F" : "M"); if(v) u.voice = v;
+      if(!female && v && !MALE_HINT.test(v.name)) u.pitch = 0.75;
+      i++;
+      u.onend = next;
+      speechSynthesis.speak(u);
+    };
+    next();
+  }catch(e){}
+}
+function playListening(){ const q = Q[S.cur]; if(!q) return; if(q.dlg) speakDlg(q, 0.95); else if(q.say) speak(q.say, 0.95); }
+function playListeningSlow(){ const q = Q[S.cur]; if(!q) return; if(q.dlg) speakDlg(q, 0.72); else if(q.say) speak(q.say, 0.72); }
 function playModel(){ const q = Q[S.cur]; if(q && q.say) speak(q.say, 0.9); }
 function norm(s){ return (s||"").toLowerCase().replace(/[^a-z0-9' ]/g," ").replace(/\s+/g," ").trim(); }
 function startSpeak(){
@@ -430,7 +454,10 @@ function checkAnswer(){
   const ex = $("explain");
   ex.className = "explain " + (right ? "ok" : "no");
   ex.innerHTML = '<div class="verdict">'+(right ? "🎉 Đúng rồi! +1 điểm" + (S.streak%5===0 && S.streak>0 ? " · Chuỗi "+S.streak+" câu — thưởng +2 điểm!" : "") : "💪 Chưa đúng rồi — xem giải thích nhé!")+'</div>' + q.ex;
-  if(q.t==="listen"){ const tr = $("transcript"); tr.textContent = "📝 Bài nghe: “"+q.say+"”"; tr.style.display = "block"; }
+  if(q.t==="listen"){ const tr = $("transcript");
+    if(q.dlg){ const startF = (q.sp||"F")==="F"; tr.innerHTML = "📝 Bài nghe:<br>" + q.dlg.map((ln,i)=>{ const fem = (i%2===0) ? startF : !startF; return (fem?"👩":"👨")+" “"+ln+"”"; }).join("<br>"); }
+    else tr.textContent = "📝 Bài nghe: “"+q.say+"”";
+    tr.style.display = "block"; }
   $("btnCheck").classList.add("hidden");
   $("btnNext").classList.remove("hidden");
   $("btnNext").textContent = nextInLand() ? "Câu tiếp ➜" : "Về bản đồ 🗺️";
