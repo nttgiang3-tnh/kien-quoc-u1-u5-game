@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Knowledge Quest — Review Units 1–5 for Kiến Quốc</title>
+<style>
+  *{box-sizing:border-box; margin:0; padding:0;}
+  :root{
+    --navy:#0F2B5B; --navy2:#16386F; --gold:#E8A90C; --gold2:#F6C445;
+    --ivory:#FBF6EA; --card:#FFFFFF; --ink:#1E293B; --muted:#64748B;
+    --good:#16A34A; --bad:#DC2626; --sky:#EAF2FF;
+  }
+  body{font-family:'Segoe UI',system-ui,Arial,sans-serif; background:linear-gradient(160deg,#0F2B5B 0%,#16386F 55%,#1D4E89 100%); color:var(--ink); min-height:100vh;}
+  .wrap{max-width:1020px; margin:0 auto; padding:18px 14px 30px;}
+  .topbar{display:flex; align-items:center; justify-content:space-between; gap:10px; color:#fff; padding:6px 2px 14px; flex-wrap:wrap;}
+  .topbar .brand{font-weight:800; font-size:1.25rem; letter-spacing:.3px;}
+  .topbar .brand span{color:var(--gold2);}
+  .hud{display:flex; gap:8px; flex-wrap:wrap;}
+  .chip{background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.35); color:#fff; border-radius:999px; padding:6px 14px; font-weight:700; font-size:1rem;}
+  .chip b{color:var(--gold2);}
+  .card{background:var(--card); border-radius:22px; box-shadow:0 14px 34px rgba(0,0,0,.28); padding:26px 26px 30px;}
+  h1.title{font-size:clamp(1.7rem,4.5vw,2.6rem); color:var(--navy); text-align:center; line-height:1.2;}
+  .subtitle{text-align:center; color:var(--muted); font-size:1.1rem; margin-top:8px;}
+  .hero{font-size:3.2rem; text-align:center; margin:10px 0 2px;}
+  .namebox{display:flex; gap:10px; justify-content:center; margin:20px 0 6px; flex-wrap:wrap;}
+  .namebox input{font-size:1.2rem; padding:12px 16px; border:2px solid #CBD5E1; border-radius:14px; min-width:260px; text-align:center; font-weight:600;}
+  .btn{display:inline-block; border:none; cursor:pointer; border-radius:14px; font-weight:800; font-size:1.15rem; padding:13px 28px; transition:transform .08s, box-shadow .08s;}
+  .btn:active{transform:scale(.97);}
+  .btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold)); color:#3A2A00; box-shadow:0 6px 16px rgba(232,169,12,.45);}
+  .btn-navy{background:var(--navy); color:#fff;}
+  .btn-ghost{background:#EEF2F7; color:var(--navy);}
+  .btn:disabled{opacity:.45; cursor:not-allowed;}
+  .howto{background:var(--sky); border-radius:16px; padding:16px 20px; margin:18px auto 4px; max-width:640px; font-size:1.08rem; line-height:1.55; color:var(--navy);}
+  .lands{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; margin-top:20px;}
+  .land{border:3px solid #E2E8F0; border-radius:18px; padding:18px 12px 14px; text-align:center; cursor:pointer; background:#fff; transition:border-color .15s, transform .1s;}
+  .land:hover{transform:translateY(-3px); border-color:var(--gold);}
+  .land .ico{font-size:2.5rem;}
+  .land .lname{font-weight:800; color:var(--navy); font-size:1.12rem; margin-top:6px;}
+  .land .lsub{color:var(--muted); font-size:.95rem; margin-top:2px;}
+  .land .stars{font-size:1.15rem; margin-top:8px; min-height:1.4em;}
+  .land .done{color:var(--good); font-weight:800; font-size:.95rem;}
+  .badges{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;}
+  .badge{border-radius:999px; padding:6px 14px; font-weight:800; font-size:.98rem;}
+  .badge.unit{background:#FEF3C7; color:#92400E;}
+  .badge.skill{background:var(--sky); color:var(--navy);}
+  .badge.count{background:#F1F5F9; color:var(--muted);}
+  .progress{height:14px; background:#E2E8F0; border-radius:999px; overflow:hidden; margin-bottom:20px;}
+  .progress > div{height:100%; background:linear-gradient(90deg,var(--gold),var(--gold2)); width:0%; transition:width .3s;}
+  .qtext{font-size:clamp(1.3rem,3vw,1.6rem); font-weight:700; color:var(--ink); line-height:1.45; margin-bottom:8px;}
+  .passage{background:var(--ivory); border:2px dashed #E8A90C; border-radius:16px; padding:16px 20px; font-size:1.15rem; line-height:1.6; margin-bottom:16px;}
+  .speakline{font-size:clamp(1.5rem,3.6vw,2rem); font-weight:800; color:var(--navy); background:var(--sky); border-radius:16px; padding:20px; text-align:center; line-height:1.5; margin-bottom:14px;}
+  .opts{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px;}
+  @media (max-width:640px){ .opts{grid-template-columns:1fr;} }
+  .opt{border:3px solid #CBD5E1; background:#fff; border-radius:16px; padding:16px 18px; font-size:1.18rem; font-weight:600; cursor:pointer; text-align:left; line-height:1.4; transition:border-color .12s, background .12s;}
+  .opt:hover{border-color:var(--navy);}
+  .opt.sel{border-color:var(--navy); background:var(--sky);}
+  .opt.right{border-color:var(--good); background:#DCFCE7;}
+  .opt.wrong{border-color:var(--bad); background:#FEE2E2;}
+  .opt:disabled{cursor:default; opacity:.92;}
+  .rowbtns{display:flex; gap:10px; margin-top:20px; flex-wrap:wrap; align-items:center;}
+  .explain{display:none; margin-top:18px; border-radius:16px; padding:16px 20px; font-size:1.12rem; line-height:1.55;}
+  .explain.ok{display:block; background:#F0FDF4; border:2px solid var(--good);}
+  .explain.no{display:block; background:#FEF2F2; border:2px solid var(--bad);}
+  .explain .verdict{font-weight:900; font-size:1.2rem; margin-bottom:4px;}
+  .transcript{display:none; margin-top:12px; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:12px 16px; font-size:1.05rem; color:var(--muted); line-height:1.5;}
+  .srheard{margin-top:10px; font-size:1.08rem; color:var(--navy); min-height:1.4em;}
+  .report h2{color:var(--navy); text-align:center; font-size:1.9rem;}
+  .bigscore{text-align:center; font-size:3rem; font-weight:900; color:var(--navy); margin:8px 0 2px;}
+  .bigscore span{color:var(--gold); font-size:2rem;}
+  table.skills{width:100%; border-collapse:collapse; margin:18px 0; font-size:1.12rem;}
+  table.skills th, table.skills td{border-bottom:1px solid #E2E8F0; padding:10px 8px; text-align:left;}
+  table.skills th{color:var(--navy);}
+  .center{text-align:center;}
+  .foot{color:rgba(255,255,255,.85); text-align:center; font-size:.95rem; padding:20px 10px 6px;}
+  .hidden{display:none !important;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">🗺️ KNOWLEDGE <span>QUEST</span></div>
+    <div class="hud">
+      <div class="chip">⭐ Điểm: <b id="hudScore">0</b></div>
+      <div class="chip">🔥 Chuỗi đúng: <b id="hudStreak">0</b></div>
+      <div class="chip">❓ Đã làm: <b id="hudDone">0</b>/100</div>
+    </div>
+  </div>
+
+  <!-- START -->
+  <div class="card" id="scrStart">
+    <div class="hero">🏆</div>
+    <h1 class="title">Knowledge Quest<br>Ôn tập Units 1–5 — Tiếng Anh 6</h1>
+    <p class="subtitle">100 câu thử thách · Đủ 5 kỹ năng: Nghe – Từ vựng &amp; Ngữ pháp – Đọc – Viết – Nói<br>Trình độ B1–B2 · Dành cho <b>Kiến Quốc</b></p>
+    <div class="namebox">
+      <input id="inName" type="text" value="Kiến Quốc" maxlength="30" aria-label="Tên học sinh">
+      <button class="btn btn-gold" onclick="startGame()">▶ Bắt đầu phiêu lưu</button>
+    </div>
+    <div class="howto">
+      🗺️ <b>Cách chơi:</b> Vượt qua 5 vùng đất — mỗi vùng 20 câu về một Unit.<br>
+      ⭐ Trả lời đúng được <b>1 điểm</b>; đúng liên tiếp 5 câu được <b>thưởng +2 điểm</b>.<br>
+      🎤 Câu Nói: bấm micro và đọc to câu mẫu — máy nghe và chấm cho em!
+    </div>
+  </div>
+
+  <!-- MAP -->
+  <div class="card hidden" id="scrMap">
+    <h1 class="title" style="font-size:1.9rem;">Chọn vùng đất thử thách 🗺️</h1>
+    <p class="subtitle" id="mapMsg">Hoàn thành cả 5 vùng đất để nhận Thẻ báo cáo cuối game nhé!</p>
+    <div class="lands" id="lands"></div>
+    <div class="rowbtns" style="justify-content:center; margin-top:24px;">
+      <button class="btn btn-navy" onclick="showReport()">📋 Xem thẻ báo cáo</button>
+    </div>
+  </div>
+
+  <!-- QUESTION -->
+  <div class="card hidden" id="scrQ">
+    <div class="badges">
+      <span class="badge unit" id="bUnit"></span>
+      <span class="badge skill" id="bSkill"></span>
+      <span class="badge count" id="bCount"></span>
+    </div>
+    <div class="progress"><div id="barIn"></div></div>
+    <div class="passage hidden" id="passageBox"></div>
+    <div class="qtext" id="qText"></div>
+    <div class="speakline hidden" id="speakLine"></div>
+    <div class="rowbtns hidden" id="listenRow">
+      <button class="btn btn-navy" onclick="playListening()">🔊 Nghe</button>
+      <button class="btn btn-ghost" onclick="playListeningSlow()">🐢 Nghe chậm</button>
+    </div>
+    <div class="rowbtns hidden" id="speakRow">
+      <button class="btn btn-gold" id="btnMic" onclick="startSpeak()">🎤 Bấm để đọc</button>
+      <button class="btn btn-ghost" onclick="playModel()">🔊 Nghe mẫu</button>
+    </div>
+    <div class="srheard" id="srHeard"></div>
+    <div class="opts" id="opts"></div>
+    <div class="explain" id="explain"></div>
+    <div class="transcript" id="transcript"></div>
+    <div class="rowbtns">
+      <button class="btn btn-gold" id="btnCheck" onclick="checkAnswer()">✔ Kiểm tra</button>
+      <button class="btn btn-navy hidden" id="btnNext" onclick="nextQuestion()">Câu tiếp ➜</button>
+      <button class="btn btn-ghost" onclick="backToMap()">🗺️ Bản đồ</button>
+    </div>
+  </div>
+
+  <!-- REPORT -->
+  <div class="card report hidden" id="scrReport">
+    <div class="hero">🎓</div>
+    <h2>THẺ BÁO CÁO — KNOWLEDGE QUEST</h2>
+    <p class="subtitle">Học sinh: <b id="repName">Kiến Quốc</b> · Ôn tập Units 1–5 · Trình độ B1–B2</p>
+    <div class="bigscore"><span id="repScore">0</span> điểm</div>
+    <p class="center" style="font-size:1.15rem;">Đã hoàn thành <b id="repDone">0</b>/100 câu · Trả lời đúng <b id="repRight">0</b> câu</p>
+    <table class="skills">
+      <tr><th>Kỹ năng</th><th>Đúng / Tổng số</th><th>Kết quả</th></tr>
+      <tr><td>🎧 Listening (Nghe)</td><td id="skL">0/15</td><td id="skLs"></td></tr>
+      <tr><td>📚 Vocabulary &amp; Grammar</td><td id="skV">0/35</td><td id="skVs"></td></tr>
+      <tr><td>📖 Reading (Đọc hiểu)</td><td id="skR">0/15</td><td id="skRs"></td></tr>
+      <tr><td>✍️ Writing (Viết)</td><td id="skW">0/20</td><td id="skWs"></td></tr>
+      <tr><td>🎤 Speaking (Nói)</td><td id="skS">0/15</td><td id="skSs"></td></tr>
+    </table>
+    <p class="center" style="font-size:1.25rem; font-weight:800; color:var(--navy);" id="repMsg"></p>
+    <p class="center" style="color:var(--muted); margin-top:6px;">📸 Em chụp màn hình thẻ báo cáo này gửi cho cô nhé!</p>
+    <div class="rowbtns" style="justify-content:center;">
+      <button class="btn btn-gold" onclick="backToMap()">🗺️ Chơi tiếp</button>
+      <button class="btn btn-ghost" onclick="resetGame()">↺ Chơi lại từ đầu</button>
+    </div>
+  </div>
+
+  <div class="foot">✍️ Created by Mrs. Thanh Giang — Giáo viên tiếng Anh, Trường THPT Chuyên Thoại Ngọc Hầu, tỉnh An Giang</div>
+</div>
+
+<script>
+"use strict";
+/* ============ DATA: 100 questions ============
+   type: mcq | listen | read | write | speak
+   a = index of correct option (0-3) for choice types */
+const LANDS = [
+  {id:1, ico:"🏫", name:"School Land", sub:"Unit 1 · My New School"},
+  {id:2, ico:"🏠", name:"House Land", sub:"Unit 2 · My House"},
+  {id:3, ico:"🧑‍🤝‍🧑", name:"Friends Land", sub:"Unit 3 · My Friends"},
+  {id:4, ico:"🏙️", name:"City Land", sub:"Unit 4 · My Neighbourhood"},
+  {id:5, ico:"🏝️", name:"Wonder Land", sub:"Unit 5 · Natural Wonders of Viet Nam"}
+];
+const Q = [
+/* ================= UNIT 1 — MY NEW SCHOOL (20) ================= */
+{u:1,t:"listen",say:"My new school is big and beautiful. I study English, maths, history and art. My favourite subject is English because my teacher is very friendly.",q:"What is the speaker's favourite subject?",o:["Maths","Art","History","English"],a:3,ex:"Bài nghe nói: 'My favourite subject is English' — môn yêu thích là tiếng Anh."},
+{u:1,t:"listen",say:"Lan usually gets up at six o'clock. She has breakfast with her family and rides her bike to school at six forty-five.",q:"What time does Lan ride her bike to school?",o:["At 6:00","At 6:15","At 6:45","At 6:30"],a:2,ex:"Bài nghe nói: 'rides her bike to school at six forty-five' — 6:45."},
+{u:1,t:"listen",say:"There is a library behind the school hall, and the computer room is between the library and the science lab.",q:"Where is the computer room?",o:["Behind the school hall","Between the library and the science lab","In front of the library","Next to the gate"],a:1,ex:"Bài nghe nói phòng máy tính nằm 'between the library and the science lab' — giữa thư viện và phòng thí nghiệm."},
+{u:1,t:"mcq",skill:"Vocabulary & Grammar",q:"My brother _______ football with his friends every afternoon.",o:["plays","play","playing","is play"],a:0,ex:"Chủ ngữ số ít 'My brother' + hiện tại đơn → động từ thêm -s: plays. 'Every afternoon' là dấu hiệu hiện tại đơn."},
+{u:1,t:"mcq",skill:"Vocabulary & Grammar",q:"We study _______ on Mondays. We learn about numbers and shapes.",o:["history","literature","music","maths"],a:3,ex:"Học về số và hình học là môn Toán — maths."},
+{u:1,t:"mcq",skill:"Vocabulary & Grammar",q:"Lan's school bag is heavy because she _______ a lot of books in it.",o:["carrying","carries","carryes","is carry"],a:1,ex:"Chủ ngữ 'she' → carries (carry đổi y thành i rồi thêm -es)."},
+{u:1,t:"mcq",skill:"Vocabulary & Grammar",q:"_______ your sister _______ to school by bus every day?",o:["Does / goes","Do / go","Does / go","Is / go"],a:2,ex:"Chủ ngữ số ít 'your sister' → trợ động từ Does + động từ nguyên mẫu go."},
+{u:1,t:"mcq",skill:"Vocabulary & Grammar",q:"I _______ ride my bike to school — only when it doesn't rain. About two days a week.",o:["always","never","sometimes","usually"],a:2,ex:"Chỉ khoảng 2 ngày/tuần và 'only when...' → sometimes (thỉnh thoảng)."},
+{u:1,t:"mcq",skill:"Vocabulary & Grammar",q:"The teacher's desk is _______ the blackboard.",o:["in front of","between","behind of","next"],a:0,ex:"Bàn giáo viên ở phía trước bảng → in front of (phía trước)."},
+{u:1,t:"mcq",skill:"Vocabulary & Grammar",q:"This is Nam. _______ school is in the centre of the city.",o:["He","Him","His","He's"],a:2,ex:"Cần tính từ sở hữu trước danh từ 'school' → His."},
+{u:1,t:"read",passage:"Green Star School is a new international school in Long Xuyen. It has thirty classrooms, a large library, a swimming pool and two computer rooms. Students study many subjects such as English, maths, science and art. The school day starts at 7:00 and finishes at 4:30. At break time, students play games in the schoolyard or read books in the library. Every Friday afternoon, students join clubs like the English club, the football club and the art club.",q:"How many computer rooms does Green Star School have?",o:["One","Thirty","Three","Two"],a:3,ex:"Đoạn văn nói: 'two computer rooms' — trường có 2 phòng máy tính."},
+{u:1,t:"read",passage:"Green Star School is a new international school in Long Xuyen. It has thirty classrooms, a large library, a swimming pool and two computer rooms. Students study many subjects such as English, maths, science and art. The school day starts at 7:00 and finishes at 4:30. At break time, students play games in the schoolyard or read books in the library. Every Friday afternoon, students join clubs like the English club, the football club and the art club.",q:"What do students do at break time?",o:["They go home for lunch.","They swim in the pool.","They study maths in class.","They play games or read books."],a:3,ex:"Đoạn văn nói giờ ra chơi học sinh 'play games in the schoolyard or read books in the library'."},
+{u:1,t:"read",passage:"Green Star School is a new international school in Long Xuyen. It has thirty classrooms, a large library, a swimming pool and two computer rooms. Students study many subjects such as English, maths, science and art. The school day starts at 7:00 and finishes at 4:30. At break time, students play games in the schoolyard or read books in the library. Every Friday afternoon, students join clubs like the English club, the football club and the art club.",q:"When do students join clubs?",o:["Every Friday afternoon","Every Monday morning","Every weekend","At break time"],a:0,ex:"Đoạn văn nói: 'Every Friday afternoon, students join clubs...'"},
+{u:1,t:"write",q:"Choose the correct sentence.",o:["She don't like history very much.","She doesn't like history very much.","She doesn't likes history very much.","She not like history very much."],a:1,ex:"Phủ định hiện tại đơn với 'she' → doesn't + động từ nguyên mẫu: She doesn't like history very much."},
+{u:1,t:"write",q:"Choose the correct word order.",o:["Always Nam does his homework after dinner.","Does Nam his homework always after dinner?","Nam does always his homework after dinner.","Nam always does his homework after dinner."],a:3,ex:"Trạng từ tần suất đứng trước động từ thường: Nam always does his homework after dinner."},
+{u:1,t:"write",q:"Choose the correct question for the answer: 'Yes, I do. I walk to school every day.'",o:["Do you walk to school every day?","Does you walk to school every day?","Are you walk to school every day?","You do walk to school every day?"],a:0,ex:"Câu trả lời 'Yes, I do' → câu hỏi phải là 'Do you walk to school every day?'"},
+{u:1,t:"write",q:"Choose the sentence with the correct spelling.",o:["My school has a big library and a nice playground.","My school has a big libary and a nice playground.","My school has a big libery and a nice playground.","My school has a big librery and a nice playground."],a:0,ex:"Chính tả đúng là 'library' (thư viện) và 'playground' (sân chơi)."},
+{u:1,t:"speak",say:"I study at a new school near my house.",q:"Đọc to câu này nhé:",ex:"Câu mẫu: 'I study at a new school near my house.' — Tôi học ở một ngôi trường mới gần nhà."},
+{u:1,t:"speak",say:"My favourite subject is English because it is interesting.",q:"Đọc to câu này nhé:",ex:"Câu mẫu: 'My favourite subject is English because it is interesting.'"},
+{u:1,t:"speak",say:"We always do our homework before dinner.",q:"Đọc to câu này nhé:",ex:"Câu mẫu: 'We always do our homework before dinner.'"},
+/* ================= UNIT 2 — MY HOUSE (20) ================= */
+{u:2,t:"listen",say:"My house has five rooms: a living room, a kitchen, two bedrooms and a bathroom. My favourite room is the living room because we watch TV together there.",q:"How many rooms are there in the house?",o:["Five","Four","Three","Six"],a:0,ex:"Đếm trong bài nghe: living room + kitchen + 2 bedrooms + bathroom = 5 phòng."},
+{u:2,t:"listen",say:"The cat is sleeping under the table in the kitchen. The dog is playing with a ball behind the sofa in the living room.",q:"Where is the cat sleeping?",o:["On the sofa","Behind the sofa","In the bedroom","Under the table"],a:3,ex:"Bài nghe nói: 'The cat is sleeping under the table' — con mèo ngủ dưới bàn."},
+{u:2,t:"listen",say:"In my bedroom, there is a bed next to the window. There are two pictures above my desk, and there is a small lamp on the desk.",q:"What is on the desk?",o:["A small lamp","Two pictures","Some books","A computer"],a:0,ex:"Bài nghe nói: 'there is a small lamp on the desk' — trên bàn có một chiếc đèn nhỏ. (Hai bức tranh ở phía trên bàn — above, không phải on.)"},
+{u:2,t:"mcq",skill:"Vocabulary & Grammar",q:"There _______ a big garden behind my house.",o:["are","is","be","am"],a:1,ex:"'A big garden' là số ít → There is."},
+{u:2,t:"mcq",skill:"Vocabulary & Grammar",q:"There are four _______ in the living room for people to sit on.",o:["lamps","tables","beds","chairs"],a:3,ex:"Ghế là đồ để ngồi → chairs."},
+{u:2,t:"mcq",skill:"Vocabulary & Grammar",q:"My mum cooks dinner in the _______.",o:["kitchen","bedroom","bathroom","garage"],a:0,ex:"Nấu ăn trong nhà bếp → kitchen."},
+{u:2,t:"mcq",skill:"Vocabulary & Grammar",q:"The books are _______ the bookshelf, next to the window.",o:["between of","under","behind of","on"],a:3,ex:"Sách ở trên kệ → on the bookshelf."},
+{u:2,t:"mcq",skill:"Vocabulary & Grammar",q:"— Are there any posters on the wall? — Yes, _______.",o:["there is","there are","it is","they isn't"],a:1,ex:"Câu hỏi 'Are there...?' → trả lời 'Yes, there are.'"},
+{u:2,t:"mcq",skill:"Vocabulary & Grammar",q:"I keep my clothes in a big _______ in my bedroom.",o:["sink","fridge","wardrobe","stove"],a:2,ex:"Quần áo để trong tủ quần áo → wardrobe. Fridge = tủ lạnh, sink = bồn rửa, stove = bếp lò."},
+{u:2,t:"mcq",skill:"Vocabulary & Grammar",q:"The bathroom is _______ the two bedrooms.",o:["next of","among of","between","in front"],a:2,ex:"Ở giữa hai phòng ngủ → between (giữa hai vật/người)."},
+{u:2,t:"read",passage:"I live in a small house in the countryside with my parents and my sister. Our house has a red roof and a beautiful garden with many flowers. Inside, the living room is quite big. There is a sofa in front of the TV and a bookshelf behind the door. My favourite place is the garden. Every afternoon, I help my mum water the flowers there, and our family often has tea under the big mango tree.",q:"Where is the bookshelf?",o:["In front of the TV","Next to the sofa","In the garden","Behind the door"],a:3,ex:"Đoạn văn nói: 'a bookshelf behind the door' — kệ sách ở sau cánh cửa."},
+{u:2,t:"read",passage:"I live in a small house in the countryside with my parents and my sister. Our house has a red roof and a beautiful garden with many flowers. Inside, the living room is quite big. There is a sofa in front of the TV and a bookshelf behind the door. My favourite place is the garden. Every afternoon, I help my mum water the flowers there, and our family often has tea under the big mango tree.",q:"What does the writer do in the garden every afternoon?",o:["Reads books","Plays football","Helps his mum water the flowers","Has breakfast"],a:2,ex:"Đoạn văn nói: 'I help my mum water the flowers there' — giúp mẹ tưới hoa."},
+{u:2,t:"read",passage:"I live in a small house in the countryside with my parents and my sister. Our house has a red roof and a beautiful garden with many flowers. Inside, the living room is quite big. There is a sofa in front of the TV and a bookshelf behind the door. My favourite place is the garden. Every afternoon, I help my mum water the flowers there, and our family often has tea under the big mango tree.",q:"The family often has tea _______.",o:["in the living room","under the big mango tree","on the roof","in the kitchen"],a:1,ex:"Đoạn văn nói: 'our family often has tea under the big mango tree' — uống trà dưới cây xoài lớn."},
+{u:2,t:"write",q:"Choose the correct sentence.",o:["There is two bedrooms in my house.","There be two bedrooms in my house.","There are two bedrooms in my house.","There is two bedroom in my house."],a:2,ex:"'Two bedrooms' là số nhiều → There are two bedrooms in my house."},
+{u:2,t:"write",q:"Choose the correct word order.",o:["The TV on the wall is opposite the sofa the.","The TV is on the wall opposite the sofa.","Opposite the sofa the TV is on wall the.","Is the TV the wall on opposite the sofa."],a:1,ex:"Câu đúng ngữ pháp: The TV is on the wall opposite the sofa."},
+{u:2,t:"write",q:"Choose the best question for the answer: 'No, there isn't. My house doesn't have a garage.'",o:["Are there garages in your house?","Is there a garage in your house?","There is a garage in your house?","Do there is a garage in your house?"],a:1,ex:"Trả lời 'No, there isn't' → câu hỏi số ít: Is there a garage in your house?"},
+{u:2,t:"write",q:"Choose the sentence that means the same: 'The lamp is next to the bed.'",o:["The lamp is behind the bed.","The lamp is under the bed.","The lamp is beside the bed.","The lamp is on the bed."],a:2,ex:"Next to = beside (bên cạnh)."},
+{u:2,t:"speak",say:"There are three bedrooms in my house.",q:"Đọc to câu này nhé:",ex:"Câu mẫu: 'There are three bedrooms in my house.'"},
+{u:2,t:"speak",say:"The kitchen is next to the living room.",q:"Đọc to câu này nhé:",ex:"Câu mẫu: 'The kitchen is next to the living room.'"},
+{u:2,t:"speak",say:"My favourite room is my bedroom because it is quiet.",q:"Đọc to câu này nhé:",ex:"Câu mẫu: 'My favourite room is my bedroom because it is quiet.'"},
+/* ================= UNIT 3 — MY FRIENDS (20) ================= */
+{u:3,t:"listen",say:"My best friend is Mai. She is tall and slim. She has long black hair and a round face. She is very kind and funny. She always helps me with my homework.",q:"What does Mai look like?",o:["Short and slim with short hair","Short with a round face","Tall with curly brown hair","Tall and slim with long black hair"],a:3,ex:"Bài nghe nói Mai 'tall and slim' và có 'long black hair' — cao, mảnh và tóc đen dài."},
+{u:3,t:"listen",say:"Look! Tom is playing football in the park now. His sister is reading a book under the tree, and their dog is running after a ball.",q:"What is Tom's sister doing?",o:["Playing football","Reading a book under the tree","Running after a ball","Riding a bike"],a:1,ex:"Bài nghe nói: 'His sister is reading a book under the tree' — chị/em gái Tom đang đọc sách dưới gốc cây."},
+{u:3,t:"listen",say:"Phong is a good friend. He is hard-working and clever. He is never late for school, and he always shares his lunch with me.",q:"Which sentence is TRUE about Phong?",o:["He is sometimes late for school.","He never shares his lunch.","He is hard-working and clever.","He is lazy but funny."],a:2,ex:"Bài nghe nói Phong 'hard-working and clever' — chăm chỉ và thông minh; lại còn 'never late' và 'always shares' nên các câu kia sai."},
+{u:3,t:"mcq",skill:"Vocabulary & Grammar",q:"Look! The children _______ in the schoolyard now.",o:["are playing","plays","play","played yesterday"],a:0,ex:"'Look!' + 'now' là dấu hiệu hiện tại tiếp diễn → are playing."},
+{u:3,t:"mcq",skill:"Vocabulary & Grammar",q:"My friend Anna has _______ hair and blue eyes.",o:["long curly","long curls","curls long","a long curly"],a:0,ex:"Trật tự tính từ: long curly hair (dài, xoăn)."},
+{u:3,t:"mcq",skill:"Vocabulary & Grammar",q:"He is very _______. He always makes us laugh.",o:["serious","funny","quiet","shy"],a:1,ex:"Luôn làm mọi người cười → funny (hài hước)."},
+{u:3,t:"mcq",skill:"Vocabulary & Grammar",q:"_______ is your best friend? — Mai is.",o:["What","Where","Who","Whose"],a:2,ex:"Hỏi về người → Who."},
+{u:3,t:"mcq",skill:"Vocabulary & Grammar",q:"Be quiet! The baby _______ now.",o:["is sleeping","sleep","sleeps every day","sleeping"],a:0,ex:"Hành động đang xảy ra ('Be quiet!') → hiện tại tiếp diễn: is sleeping."},
+{u:3,t:"mcq",skill:"Vocabulary & Grammar",q:"She is a _______ girl. She always says 'please' and 'thank you'.",o:["boring","rude","careless","polite"],a:3,ex:"Luôn nói 'please' và 'thank you' → polite (lịch sự)."},
+{u:3,t:"mcq",skill:"Vocabulary & Grammar",q:"What _______ your father _______ right now?",o:["is / do","is / doing","does / doing","are / doing"],a:1,ex:"'Right now' → hiện tại tiếp diễn với chủ ngữ số ít: What is your father doing right now?"},
+{u:3,t:"read",passage:"My best friend is Tuan. He is twelve years old and he is in my class. Tuan is tall and strong because he plays sports every day. He has short black hair and a friendly smile. Tuan is kind and generous. When I am sick, he visits me and helps me copy the lessons. At the moment, Tuan is training hard for the school football match next week. I am very lucky to have a friend like him.",q:"Why is Tuan tall and strong?",o:["Because he plays sports every day","Because he eats a lot","Because he is twelve","Because he trains only once a week"],a:0,ex:"Đoạn văn nói: 'He is tall and strong because he plays sports every day.'"},
+{u:3,t:"read",passage:"My best friend is Tuan. He is twelve years old and he is in my class. Tuan is tall and strong because he plays sports every day. He has short black hair and a friendly smile. Tuan is kind and generous. When I am sick, he visits me and helps me copy the lessons. At the moment, Tuan is training hard for the school football match next week. I am very lucky to have a friend like him.",q:"What does Tuan do when the writer is sick?",o:["He calls the teacher.","He visits him and helps him copy the lessons.","He plays football alone.","He buys medicine."],a:1,ex:"Đoạn văn nói khi tác giả ốm, Tuan 'visits me and helps me copy the lessons'."},
+{u:3,t:"read",passage:"My best friend is Tuan. He is twelve years old and he is in my class. Tuan is tall and strong because he plays sports every day. He has short black hair and a friendly smile. Tuan is kind and generous. When I am sick, he visits me and helps me copy the lessons. At the moment, Tuan is training hard for the school football match next week. I am very lucky to have a friend like him.",q:"What is Tuan doing at the moment?",o:["Copying the lessons","Training hard for the football match","Visiting his friend","Playing sports with the writer"],a:1,ex:"Đoạn văn nói: 'At the moment, Tuan is training hard for the school football match.'"},
+{u:3,t:"write",q:"Choose the correct sentence.",o:["She has long black hair.","She is having long black hair.","She haves long black hair.","She is has long black hair."],a:0,ex:"Miêu tả ngoại hình dùng hiện tại đơn: She has long black hair. (Không dùng 'is having' cho đặc điểm cố định.)"},
+{u:3,t:"write",q:"Choose the correct word order.",o:["Now is raining it outside.","Raining is it outside now.","It is raining outside now.","Outside now raining it is."],a:2,ex:"Câu đúng: It is raining outside now."},
+{u:3,t:"write",q:"Choose the best question for the answer: 'He is friendly and funny.'",o:["What does he look like?","What is he doing?","What does he like?","What is he like?"],a:3,ex:"Hỏi về tính cách → What is he like? (Còn 'What does he look like?' hỏi về ngoại hình.)"},
+{u:3,t:"write",q:"Choose the sentence that means the same: 'My friend always helps other people.'",o:["My friend is lazy.","My friend is selfish.","My friend is helpful.","My friend is boring."],a:2,ex:"Luôn giúp đỡ người khác → helpful (hay giúp đỡ)."},
+{u:3,t:"speak",say:"My best friend is kind and very funny.",q:"Đọc to câu này nhé:",ex:"Câu mẫu: 'My best friend is kind and very funny.'"},
+{u:3,t:"speak",say:"Look! The children are playing in the garden.",q:"Đọc to câu này nhé:",ex:"Câu mẫu: 'Look! The children are playing in the garden.'"},
+{u:3,t:"speak",say:"She has long black hair and a friendly smile.",q:"Đọc to câu này nhé:",ex:"Câu mẫu: 'She has long black hair and a friendly smile.'"},
+/* ================= UNIT 4 — MY NEIGHBOURHOOD (20) ================= */
+{u:4,t:"listen",say:"Excuse me. The post office is on Le Loi Street. Go straight ahead, then turn left at the bakery. The post office is next to the bank, opposite the bookshop.",q:"Where is the post office?",o:["Behind the bakery","Between the bank and the bakery","In front of the school","Next to the bank, opposite the bookshop"],a:3,ex:"Bài nghe nói bưu điện 'next to the bank, opposite the bookshop' — cạnh ngân hàng, đối diện hiệu sách."},
+{u:4,t:"listen",say:"My neighbourhood is quieter than the city centre, but the city centre is more exciting. There are more shops and cinemas there.",q:"Which place is more exciting?",o:["The speaker's neighbourhood","The city centre","Both places are the same","The countryside"],a:1,ex:"Bài nghe nói: 'the city centre is more exciting' — trung tâm thành phố náo nhiệt hơn."},
+{u:4,t:"listen",say:"To get to the museum, take the second turning on the right. The museum is at the end of the street, on your left.",q:"How do you get to the museum?",o:["Take the first turning on the left","Go straight to the end of the street","Take the second turning on the right","Turn left at the bakery"],a:2,ex:"Bài nghe hướng dẫn: 'take the second turning on the right' — rẽ phải ở ngã rẽ thứ hai."},
+{u:4,t:"mcq",skill:"Vocabulary & Grammar",q:"The market is _______ than the supermarket. Things there cost less money.",o:["cheaper","more cheap","cheap","most cheap"],a:0,ex:"So sánh hơn của tính từ ngắn 'cheap' → cheaper. ('Cost less money' = rẻ hơn.)"},
+{u:4,t:"mcq",skill:"Vocabulary & Grammar",q:"Life in the city is _______ than life in the countryside.",o:["more busy","busy","busier","most busy"],a:2,ex:"So sánh hơn: busy → busier (đổi y thành i + er)."},
+{u:4,t:"mcq",skill:"Vocabulary & Grammar",q:"Excuse me, is there a _______ near here? I want to send a letter.",o:["bakery","post office","cinema","hospital"],a:1,ex:"Gửi thư ở bưu điện → post office."},
+{u:4,t:"mcq",skill:"Vocabulary & Grammar",q:"Go straight ahead and _______ right at the traffic lights.",o:["turning","turns","turn","to turn"],a:2,ex:"Câu mệnh lệnh chỉ đường: động từ nguyên mẫu → turn right."},
+{u:4,t:"mcq",skill:"Vocabulary & Grammar",q:"This street is _______ than that one. There are fewer cars here.",o:["quieter","more quiet","noisier","exciting"],a:0,ex:"Ít xe hơn → yên tĩnh hơn: quieter."},
+{u:4,t:"mcq",skill:"Vocabulary & Grammar",q:"The library is _______ the park and the school.",o:["next","opposite of","behind of","between"],a:3,ex:"Ở giữa hai địa điểm → between."},
+{u:4,t:"mcq",skill:"Vocabulary & Grammar",q:"Hoi An is a _______ town with many old houses and colourful lanterns.",o:["historic","boring","noisy","modern"],a:0,ex:"Nhiều nhà cổ và đèn lồng → historic (cổ kính, có tính lịch sử)."},
+{u:4,t:"read",passage:"My neighbourhood is in the east of the city. It is a quiet and friendly place. There is a small park near my house where old people do exercise every morning. The streets are clean and wide. There is also a market where my mum buys fresh food every day. However, my neighbourhood is not as exciting as the city centre. There are no cinemas or shopping malls here, so young people often go to the centre at weekends.",q:"What do old people do in the park every morning?",o:["Do exercise","Buy fresh food","Watch films","Play football"],a:0,ex:"Đoạn văn nói: 'old people do exercise every morning' — người già tập thể dục mỗi sáng."},
+{u:4,t:"read",passage:"My neighbourhood is in the east of the city. It is a quiet and friendly place. There is a small park near my house where old people do exercise every morning. The streets are clean and wide. There is also a market where my mum buys fresh food every day. However, my neighbourhood is not as exciting as the city centre. There are no cinemas or shopping malls here, so young people often go to the centre at weekends.",q:"Why do young people go to the city centre at weekends?",o:["Because the market is closed","Because they do exercise there","Because the streets are cleaner there","Because their neighbourhood has no cinemas or malls"],a:3,ex:"Đoạn văn nói khu dân cư 'no cinemas or shopping malls' nên giới trẻ vào trung tâm cuối tuần."},
+{u:4,t:"read",passage:"My neighbourhood is in the east of the city. It is a quiet and friendly place. There is a small park near my house where old people do exercise every morning. The streets are clean and wide. There is also a market where my mum buys fresh food every day. However, my neighbourhood is not as exciting as the city centre. There are no cinemas or shopping malls here, so young people often go to the centre at weekends.",q:"Which sentence is TRUE?",o:["The writer's mum buys fresh food at the market.","The streets are narrow and dirty.","The neighbourhood is in the west of the city.","The neighbourhood is more exciting than the centre."],a:0,ex:"Đoạn văn nói mẹ tác giả mua đồ tươi ở chợ mỗi ngày. Các câu còn lại đều ngược với đoạn văn (east, clean and wide, not as exciting)."},
+{u:4,t:"write",q:"Choose the correct sentence.",o:["My town is more quieter than yours.","My town is the quieter than yours.","My town is quiet than yours.","My town is quieter than yours."],a:3,ex:"So sánh hơn tính từ ngắn: quieter than — không dùng thêm 'more'."},
+{u:4,t:"write",q:"Choose the correct word order.",o:["Opposite the bank is the cinema the.","The bank is opposite the cinema.","The bank opposite is cinema the.","Is opposite the bank cinema the."],a:1,ex:"Câu đúng: The bank is opposite the cinema."},
+{u:4,t:"write",q:"Choose the best way to ask for directions politely.",o:["Excuse me, can you tell me the way to the station?","Where the station?","Tell me where the station is!","I want the station now."],a:0,ex:"Hỏi đường lịch sự: 'Excuse me, can you tell me the way to the station?'"},
+{u:4,t:"write",q:"Choose the sentence that means the same: 'The red house is bigger than the blue house.'",o:["The blue house is bigger than the red house.","The blue house is smaller than the red house.","The red house is smaller than the blue house.","Both houses are the same size."],a:1,ex:"Nhà đỏ to hơn nhà xanh ⟺ nhà xanh nhỏ hơn nhà đỏ."},
+{u:4,t:"speak",say:"Excuse me, can you tell me the way to the post office?",q:"Đọc to câu này nhé:",ex:"Câu mẫu: 'Excuse me, can you tell me the way to the post office?'"},
+{u:4,t:"speak",say:"Go straight ahead and turn left at the bakery.",q:"Đọc to câu này nhé:",ex:"Câu mẫu: 'Go straight ahead and turn left at the bakery.'"},
+{u:4,t:"speak",say:"My neighbourhood is quieter than the city centre.",q:"Đọc to câu này nhé:",ex:"Câu mẫu: 'My neighbourhood is quieter than the city centre.'"},
+/* ================= UNIT 5 — NATURAL WONDERS OF VIET NAM (20) ================= */
+{u:5,t:"listen",say:"Ha Long Bay is one of the most beautiful places in Viet Nam. It has thousands of islands and caves. Tourists can take a boat trip and visit the famous Sung Sot Cave.",q:"What can tourists do in Ha Long Bay?",o:["Climb the highest mountain","Swim in a waterfall","Take a boat trip and visit Sung Sot Cave","Visit an ancient town"],a:2,ex:"Bài nghe nói du khách có thể 'take a boat trip and visit the famous Sung Sot Cave' — đi thuyền và thăm hang Sửng Sốt."},
+{u:5,t:"listen",say:"When you visit a national park, you must stay on the path. You mustn't pick flowers or feed the wild animals. Please take your rubbish home with you.",q:"What must visitors do in a national park?",o:["Feed the wild animals","Pick beautiful flowers","Leave rubbish on the ground","Stay on the path"],a:3,ex:"Bài nghe nói: 'you must stay on the path' — phải đi trên đường mòn."},
+{u:5,t:"listen",say:"Fansipan is the highest mountain in Viet Nam. It is three thousand one hundred and forty-three metres high. Many people call it the Roof of Indochina.",q:"How high is Fansipan?",o:["1,343 metres","2,143 metres","3,413 metres","3,143 metres"],a:3,ex:"Bài nghe nói Fansipan cao 'three thousand one hundred and forty-three metres' — 3.143 m."},
+{u:5,t:"mcq",skill:"Vocabulary & Grammar",q:"Mount Everest is the _______ mountain in the world.",o:["higher","highest","more high","most high"],a:1,ex:"So sánh nhất tính từ ngắn: the highest."},
+{u:5,t:"mcq",skill:"Vocabulary & Grammar",q:"You _______ take photos here. It's not allowed.",o:["must","not must","don't must","mustn't"],a:3,ex:"'It's not allowed' = không được phép → mustn't (cấm)."},
+{u:5,t:"mcq",skill:"Vocabulary & Grammar",q:"We are going to visit a famous _______ in Quang Binh. It's dark and very large inside.",o:["island","waterfall","desert","cave"],a:3,ex:"Tối và rất lớn bên trong, ở Quảng Bình → cave (hang động, ví dụ hang Sơn Đoòng)."},
+{u:5,t:"mcq",skill:"Vocabulary & Grammar",q:"Ha Long Bay has _______ islands — more than one thousand six hundred.",o:["many","much","a little","any"],a:0,ex:"'Islands' là danh từ đếm được số nhiều → many."},
+{u:5,t:"mcq",skill:"Vocabulary & Grammar",q:"Which beach is _______, Mui Ne or Nha Trang? Both are wonderful.",o:["beautifuler","more beautiful","most beautiful","beautiful most"],a:1,ex:"So sánh hơn tính từ dài 'beautiful' → more beautiful."},
+{u:5,t:"mcq",skill:"Vocabulary & Grammar",q:"Don't forget your _______. The cave is dark and you need light to see the way.",o:["suncream","compass","tent","torch"],a:3,ex:"Hang tối, cần ánh sáng → torch (đèn pin)."},
+{u:5,t:"mcq",skill:"Vocabulary & Grammar",q:"The Mekong is the _______ river in Viet Nam.",o:["longer","more long","longest","most longest"],a:2,ex:"So sánh nhất: the longest river."},
+{u:5,t:"read",passage:"Phong Nha-Ke Bang National Park in Quang Binh Province is famous for its amazing caves. Son Doong, the largest cave in the world, is here. The cave is so big that it has its own jungle and river inside! Visitors must book tours many months early because only a small number of people can visit each year. On the tour, you must wear a helmet and carry a torch. You mustn't touch the rocks or leave any rubbish in the cave.",q:"Why must visitors book tours many months early?",o:["Because the cave is very dark","Because only a small number of people can visit each year","Because the park is far away","Because tours are very cheap"],a:1,ex:"Đoạn văn nói: 'only a small number of people can visit each year' — mỗi năm chỉ một số ít người được vào nên phải đặt sớm."},
+{u:5,t:"read",passage:"Phong Nha-Ke Bang National Park in Quang Binh Province is famous for its amazing caves. Son Doong, the largest cave in the world, is here. The cave is so big that it has its own jungle and river inside! Visitors must book tours many months early because only a small number of people can visit each year. On the tour, you must wear a helmet and carry a torch. You mustn't touch the rocks or leave any rubbish in the cave.",q:"What is special about Son Doong Cave?",o:["It is the deepest cave in Asia.","It is near the sea.","It has its own jungle and river inside.","Visitors can visit it every day."],a:2,ex:"Đoạn văn nói hang 'has its own jungle and river inside' — có rừng và sông riêng bên trong."},
+{u:5,t:"read",passage:"Phong Nha-Ke Bang National Park in Quang Binh Province is famous for its amazing caves. Son Doong, the largest cave in the world, is here. The cave is so big that it has its own jungle and river inside! Visitors must book tours many months early because only a small number of people can visit each year. On the tour, you must wear a helmet and carry a torch. You mustn't touch the rocks or leave any rubbish in the cave.",q:"What mustn't visitors do in the cave?",o:["Touch the rocks","Carry a torch","Wear a helmet","Book a tour"],a:0,ex:"Đoạn văn nói: 'You mustn't touch the rocks' — không được chạm vào đá trong hang."},
+{u:5,t:"write",q:"Choose the correct sentence.",o:["You must to wear a helmet in the cave.","You must wearing a helmet in the cave.","You must wear a helmet in the cave.","You must wears a helmet in the cave."],a:2,ex:"Sau 'must' dùng động từ nguyên mẫu không 'to': You must wear a helmet."},
+{u:5,t:"write",q:"Choose the correct word order.",o:["Is the most beautiful beach this in Viet Nam.","In Viet Nam most beautiful is this beach the.","The most beautiful this is beach in Viet Nam.","This is the most beautiful beach in Viet Nam."],a:3,ex:"Câu đúng: This is the most beautiful beach in Viet Nam."},
+{u:5,t:"write",q:"Choose the sentence that means the same: 'No river in Viet Nam is longer than the Mekong.'",o:["The Mekong is longer than any river in the world.","The Mekong is the longest river in Viet Nam.","The Mekong is a long river in Viet Nam.","All rivers in Viet Nam are longer than the Mekong."],a:1,ex:"'Không sông nào dài hơn Mekong' ⟺ Mekong là sông dài nhất Việt Nam (so sánh nhất)."},
+{u:5,t:"write",q:"Choose the correct sentence.",o:["Ha Long Bay is more famous that Da Lat.","Ha Long Bay is most famous than Da Lat.","Ha Long Bay is more famous than Da Lat.","Ha Long Bay is famouser than Da Lat."],a:2,ex:"So sánh hơn tính từ dài: more famous than."},
+{u:5,t:"speak",say:"Ha Long Bay is one of the most beautiful places in Viet Nam.",q:"Đọc to câu này nhé:",ex:"Câu mẫu: 'Ha Long Bay is one of the most beautiful places in Viet Nam.'"},
+{u:5,t:"speak",say:"You mustn't pick flowers in the national park.",q:"Đọc to câu này nhé:",ex:"Câu mẫu: 'You mustn't pick flowers in the national park.'"},
+{u:5,t:"speak",say:"Fansipan is the highest mountain in Viet Nam.",q:"Đọc to câu này nhé:",ex:"Câu mẫu: 'Fansipan is the highest mountain in Viet Nam.'"}
+];
+
+/* ============ ENGINE ============ */
+const SKILLNAME = {listen:"🎧 Listening", read:"📖 Reading", write:"✍️ Writing", speak:"🎤 Speaking"};
+let S = null;
+function freshState(name){
+  return {name:name, score:0, streak:0, best:0, done:{}, landQ:{}, cur:null, sel:-1, answered:false, speakOk:false};
+}
+function $(id){ return document.getElementById(id); }
+function show(id){ ["scrStart","scrMap","scrQ","scrReport"].forEach(s=>$(s).classList.toggle("hidden", s!==id)); window.scrollTo({top:0}); }
+function hud(){
+  const d = Object.keys(S.done).length;
+  $("hudScore").textContent = S.score;
+  $("hudStreak").textContent = S.streak;
+  $("hudDone").textContent = d;
+}
+function startGame(){
+  const name = $("inName").value.trim() || "Kiến Quốc";
+  S = freshState(name);
+  buildMap(); hud(); show("scrMap");
+}
+function landDone(u){ return Q.filter((q,i)=>q.u===u && S.done[i]).length; }
+function landRight(u){ return Q.filter((q,i)=>q.u===u && S.done[i]==="right").length; }
+function buildMap(){
+  const box = $("lands"); box.innerHTML = "";
+  LANDS.forEach(L=>{
+    const d = landDone(L.id), total = 20;
+    const st = d===total ? "★★★" : d>=14 ? "★★☆" : d>=7 ? "★☆☆" : "☆☆☆";
+    const div = document.createElement("div"); div.className = "land";
+    div.innerHTML = '<div class="ico">'+L.ico+'</div><div class="lname">'+L.name+'</div><div class="lsub">'+L.sub+'</div><div class="stars">'+st+'</div>' +
+      (d===total ? '<div class="done">✅ Hoàn thành '+landRight(L.id)+'/20</div>' : '<div class="lsub">Đã làm '+d+'/20 câu</div>');
+    div.onclick = ()=>startLand(L.id);
+    box.appendChild(div);
+  });
+  const total = Object.keys(S.done).length;
+  $("mapMsg").textContent = total>=100 ? "🎉 Em đã hoàn thành cả 100 câu! Xem thẻ báo cáo nhé!" : "Hoàn thành cả 5 vùng đất để nhận Thẻ báo cáo cuối game nhé! (Đã làm "+total+"/100 câu)";
+}
+function startLand(u){
+  const rest = Q.map((q,i)=>i).filter(i=>Q[i].u===u && !S.done[i]);
+  if(rest.length===0){ buildMap(); show("scrMap"); return; }
+  S.landQ[u] = rest; openQuestion(rest[0]);
+}
+function openQuestion(i){
+  const q = Q[i];
+  S.cur = i; S.sel = -1; S.answered = false; S.speakOk = false; S.srUnsupported = false;
+  const L = LANDS[q.u-1];
+  $("bUnit").textContent = L.ico+" Unit "+q.u+" · "+L.name;
+  $("bSkill").textContent = q.t==="mcq" ? "📚 "+q.skill : SKILLNAME[q.t];
+  const inLand = Q.filter(x=>x.u===q.u);
+  const posInLand = inLand.indexOf(q)+1;
+  $("bCount").textContent = "Câu "+posInLand+"/20 của Unit "+q.u;
+  const d = Object.keys(S.done).length;
+  $("barIn").style.width = d+"%";
+  // passage
+  if(q.passage){ $("passageBox").textContent = q.passage; $("passageBox").classList.remove("hidden"); }
+  else $("passageBox").classList.add("hidden");
+  $("qText").textContent = q.q;
+  // speaking line
+  if(q.t==="speak"){ $("speakLine").textContent = "“"+q.say+"”"; $("speakLine").classList.remove("hidden"); }
+  else $("speakLine").classList.add("hidden");
+  $("listenRow").classList.toggle("hidden", q.t!=="listen");
+  $("speakRow").classList.toggle("hidden", q.t!=="speak");
+  $("srHeard").textContent = "";
+  $("explain").className = "explain"; $("explain").innerHTML = "";
+  $("transcript").style.display = "none"; $("transcript").textContent = "";
+  $("btnCheck").classList.remove("hidden");
+  $("btnCheck").textContent = q.t==="speak" ? "✔ Em đã đọc xong" : "✔ Kiểm tra";
+  $("btnNext").classList.add("hidden");
+  // options
+  const box = $("opts"); box.innerHTML = "";
+  if(q.o){
+    q.o.forEach((op,idx)=>{
+      const b = document.createElement("button"); b.className = "opt";
+      b.textContent = "ABCD"[idx]+". "+op;
+      b.onclick = ()=>{ if(S.answered) return; S.sel = idx; [...box.children].forEach((c,k)=>c.classList.toggle("sel", k===idx)); };
+      box.appendChild(b);
+    });
+  }
+  hud(); show("scrQ");
+  if(q.t==="listen") setTimeout(()=>playListening(), 350);
+}
+function pickVoice(){
+  const vs = speechSynthesis.getVoices();
+  return vs.find(v=>/en[-_]GB/i.test(v.lang) && /female|zira|sonia|libby/i.test(v.name)) ||
+         vs.find(v=>/en[-_]GB/i.test(v.lang)) ||
+         vs.find(v=>/^en/i.test(v.lang)) || null;
+}
+function speak(text, rate){
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-GB"; u.rate = rate || 0.95;
+    const v = pickVoice(); if(v) u.voice = v;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function playListening(){ const q = Q[S.cur]; if(q && q.say) speak(q.say, 0.95); }
+function playListeningSlow(){ const q = Q[S.cur]; if(q && q.say) speak(q.say, 0.72); }
+function playModel(){ const q = Q[S.cur]; if(q && q.say) speak(q.say, 0.9); }
+function norm(s){ return (s||"").toLowerCase().replace(/[^a-z0-9' ]/g," ").replace(/\s+/g," ").trim(); }
+function startSpeak(){
+  const q = Q[S.cur]; if(!q || S.answered) return;
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ S.srUnsupported = true; $("srHeard").textContent = "⚠️ Trình duyệt này không có micro chấm điểm. Em đọc to câu mẫu rồi bấm 'Em đã đọc xong' nhé!"; return; }
+  const rec = new SR(); rec.lang = "en-GB"; rec.interimResults = false; rec.maxAlternatives = 1;
+  $("btnMic").textContent = "🎙️ Đang nghe… đọc đi em!";
+  rec.onresult = (ev)=>{
+    const heard = ev.results[0][0].transcript;
+    $("srHeard").textContent = "🗣️ Máy nghe em đọc: “"+heard+"”";
+    const target = norm(q.say).split(" "), got = norm(heard).split(" ");
+    let hit = 0; const pool = got.slice();
+    target.forEach(w=>{ const k = pool.indexOf(w); if(k>=0){ hit++; pool.splice(k,1); } });
+    S.speakOk = (hit/target.length) >= 0.7;
+    $("btnMic").textContent = "🎤 Đọc lại";
+    if(S.speakOk){ $("srHeard").textContent += " — Rất tốt! Đọc đúng trên 70% rồi. Bấm 'Em đã đọc xong' để ghi điểm nhé!"; }
+    else { $("srHeard").textContent += " — Gần được rồi, em nghe mẫu rồi đọc lại nhé!"; }
+  };
+  rec.onerror = ()=>{ $("btnMic").textContent = "🎤 Bấm để đọc"; $("srHeard").textContent = "⚠️ Micro chưa sẵn sàng. Em kiểm tra quyền micro rồi thử lại, hoặc đọc to và bấm 'Em đã đọc xong'."; };
+  rec.onend = ()=>{ if(!S.answered) $("btnMic").textContent = "🎤 Bấm để đọc"; };
+  try{ rec.start(); }catch(e){}
+}
+function checkAnswer(){
+  const q = Q[S.cur]; if(S.answered) return;
+  let right = false;
+  if(q.t==="speak"){
+    // Đúng khi micro chấm đạt ≥70%, hoặc trình duyệt không có micro chấm và em tự đọc to xác nhận
+    right = S.speakOk || !!S.srUnsupported;
+  } else {
+    if(S.sel<0){ $("srHeard").textContent = "👉 Em chọn một đáp án trước nhé!"; return; }
+    right = (S.sel === q.a);
+    [...$("opts").children].forEach((c,k)=>{
+      c.disabled = true;
+      if(k===q.a) c.classList.add("right");
+      if(k===S.sel && !right) c.classList.add("wrong");
+    });
+  }
+  S.answered = true;
+  S.done[S.cur] = right ? "right" : "wrong";
+  if(right){ S.score += 1; S.streak += 1; if(S.streak>0 && S.streak%5===0){ S.score += 2; } }
+  else S.streak = 0;
+  const ex = $("explain");
+  ex.className = "explain " + (right ? "ok" : "no");
+  ex.innerHTML = '<div class="verdict">'+(right ? "🎉 Đúng rồi! +1 điểm" + (S.streak%5===0 && S.streak>0 ? " · Chuỗi "+S.streak+" câu — thưởng +2 điểm!" : "") : "💪 Chưa đúng rồi — xem giải thích nhé!")+'</div>' + q.ex;
+  if(q.t==="listen"){ const tr = $("transcript"); tr.textContent = "📝 Bài nghe: “"+q.say+"”"; tr.style.display = "block"; }
+  $("btnCheck").classList.add("hidden");
+  $("btnNext").classList.remove("hidden");
+  $("btnNext").textContent = nextInLand() ? "Câu tiếp ➜" : "Về bản đồ 🗺️";
+  hud();
+}
+function nextInLand(){
+  const q = Q[S.cur];
+  const rest = Q.map((x,i)=>i).filter(i=>Q[i].u===q.u && !S.done[i]);
+  return rest.length ? rest[0] : null;
+}
+function nextQuestion(){
+  const n = nextInLand();
+  if(n===null || n===undefined){ buildMap(); show("scrMap"); }
+  else openQuestion(n);
+}
+function backToMap(){ try{ speechSynthesis.cancel(); }catch(e){} buildMap(); show("scrMap"); }
+function skillStats(t){
+  const items = Q.map((q,i)=>i).filter(i=>Q[i].t===t);
+  const right = items.filter(i=>S.done[i]==="right").length;
+  return {right:right, total:items.length};
+}
+function starText(r, t){ const p = t? r/t : 0; return p>=0.9 ? "⭐⭐⭐ Xuất sắc" : p>=0.7 ? "⭐⭐ Tốt" : p>=0.5 ? "⭐ Khá" : "Cố lên nhé!"; }
+function showReport(){
+  if(!S) { S = freshState("Kiến Quốc"); }
+  const d = Object.keys(S.done).length;
+  const right = Object.values(S.done).filter(v=>v==="right").length;
+  $("repName").textContent = S.name;
+  $("repScore").textContent = S.score;
+  $("repDone").textContent = d;
+  $("repRight").textContent = right;
+  const L = skillStats("listen"), V = skillStats("mcq"), R = skillStats("read"), W = skillStats("write"), Sp = skillStats("speak");
+  $("skL").textContent = L.right+"/"+L.total; $("skLs").textContent = starText(L.right, L.total);
+  $("skV").textContent = V.right+"/"+V.total; $("skVs").textContent = starText(V.right, V.total);
+  $("skR").textContent = R.right+"/"+R.total; $("skRs").textContent = starText(R.right, R.total);
+  $("skW").textContent = W.right+"/"+W.total; $("skWs").textContent = starText(W.right, W.total);
+  $("skS").textContent = Sp.right+"/"+Sp.total; $("skSs").textContent = starText(Sp.right, Sp.total);
+  $("repMsg").textContent = d<100 ? "Em đã làm "+d+"/100 câu — chơi tiếp để hoàn thành cả 5 vùng đất nhé! 🗺️" :
+    right>=90 ? "🏆 Tuyệt vời! Kiến Quốc đã chinh phục Knowledge Quest!" :
+    right>=70 ? "🎉 Rất tốt! Ôn thêm một chút nữa là hoàn hảo!" :
+    right>=50 ? "👍 Khá tốt! Xem lại giải thích các câu sai rồi chơi lại nhé!" :
+    "💪 Cố lên! Đọc kỹ giải thích từng câu và thử lại một lần nữa nhé!";
+  show("scrReport");
+}
+function resetGame(){ S = freshState(S ? S.name : "Kiến Quốc"); buildMap(); hud(); show("scrMap"); }
+if(window.speechSynthesis){ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = ()=>speechSynthesis.getVoices(); }
+</script>
+</body>
+</html>
